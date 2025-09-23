@@ -116,6 +116,154 @@
       padding: 8px 12px;
       border-radius: 8px;
       text-decoration: none;
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment SANZ</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #111;
+      color: #fff;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Fullscreen center */
+    .full-screen {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* Logo Welcome */
+    .logo-welcome img {
+      width: 150px;
+      border-radius: 50%;
+      margin-bottom: 20px;
+      border: 3px solid #FFD700;
+    }
+
+    /* Judul Welcome dengan efek RGB */
+    h1 {
+      font-size: 26px;
+      font-weight: bold;
+      animation: rgbNeon 4s linear infinite;
+      text-shadow: 0 0 10px #fff, 0 0 20px #fff;
+      margin: 0 0 20px;
+    }
+    @keyframes rgbNeon {
+      0% { color: red; text-shadow: 0 0 10px red, 0 0 20px red; }
+      25% { color: yellow; text-shadow: 0 0 10px yellow, 0 0 20px yellow; }
+      50% { color: lime; text-shadow: 0 0 10px lime, 0 0 20px lime; }
+      75% { color: cyan; text-shadow: 0 0 10px cyan, 0 0 20px cyan; }
+      100% { color: magenta; text-shadow: 0 0 10px magenta, 0 0 20px magenta; }
+    }
+
+    /* Tombol */
+    .btn-main {
+      display: inline-block;
+      background: #ffcc00;
+      color: #000;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn-main:hover {
+      background: #ffa500;
+    }
+
+    /* Card dengan aura */
+    .card {
+      background: #222;
+      border-radius: 12px;
+      padding: 20px;
+      margin: 20px 0;
+      box-shadow: 0 0 25px #FFD700;
+      animation: aura 3s infinite alternate;
+    }
+    @keyframes aura {
+      0% { box-shadow: 0 0 15px #FFD700, 0 0 30px #FFA500, 0 0 45px #FFD700; }
+      100% { box-shadow: 0 0 25px #FFA500, 0 0 50px #FFD700, 0 0 75px #FFA500; }
+    }
+
+    .logo img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #FFD700;
+      margin-bottom: 10px;
+    }
+    h2 {
+      margin: 10px 0 20px;
+      color: #FFD700;
+    }
+    .qr-img {
+      width: 100%;
+      max-width: 350px;
+      border-radius: 12px;
+      margin: 10px auto;
+      display: block;
+    }
+
+    .section {
+      background: #1a1a1a;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 15px;
+      text-align: center;
+    }
+    .label {
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #ffcc00;
+    }
+    .number-box {
+      background: #333;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+    .name {
+      margin-top: 6px;
+      font-size: 14px;
+      color: #fff;
+    }
+
+    /* Kontak Admin */
+    .contact {
+      margin-top: 25px;
+    }
+    .contact h3 {
+      color: #FFD700;
+      margin-bottom: 10px;
+    }
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+    .contact-links a {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #222;
+      padding: 8px 12px;
+      border-radius: 8px;
+      text-decoration: none;
       color: #fff;
       font-weight: bold;
       font-size: 14px;
@@ -131,7 +279,7 @@
       height: 20px;
     }
 
-    /* Transisi Fade */
+    /* Fade effect */
     .fade-section {
       opacity: 0;
       transition: opacity 1s ease-in-out;
@@ -143,25 +291,32 @@
 </head>
 <body>
 
-  <!-- Halaman Welcome -->
-  <div id="welcome-section" class="fade-section show">
-    <h1>Selamat datang di Payment SANZ OFFICIAL</h1>
-    <button class="btn-main" onclick="showPayment()">💳 Lanjutkan ke Payment</button>
+  <!-- 🎵 Musik -->
+  <audio id="bg-music" loop>
+    <source src="https://files.catbox.moe/j5imch.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Welcome -->
+  <div id="welcome-section" class="fade-section show full-screen">
+    <div class="logo-welcome">
+      <img src="https://files.catbox.moe/zzg86t.jpg" alt="Logo SANZ">
+    </div>
+    <h1>Selamat datang di<br>Payment SANZ OFFICIAL</h1>
+    <button class="btn-main" onclick="showPayment()"> Lanjutkan ke Payment</button>
   </div>
 
-  <!-- Halaman Payment -->
-  <div id="payment-section" class="fade-section" style="display:none;">
+  <!-- Payment -->
+  <div id="payment-section" class="fade-section" style="display:none; text-align:center; padding:20px;">
     <!-- Logo -->
     <div class="logo">
       <img src="https://files.catbox.moe/e0m42k.jpg" alt="Logo SANZ">
     </div>
     <h2>PAYMENT SANZ</h2>
 
-    <!-- Card -->
     <div class="card">
       <h3>QRIS SANZ</h3>
       <img src="https://files.catbox.moe/iph45h.jpg" alt="QRIS Sanz" class="qr-img">
-      <a href="https://files.catbox.moe/iph45h.jpg" download class="btn-main">⬇️ Download QRIS</a>
+      <a href="https://files.catbox.moe/iph45h.jpg" download class="btn-main"> Download QRIS</a>
 
       <div class="section">
         <div class="label">DANA</div>
@@ -194,6 +349,12 @@
     function showPayment() {
       const welcome = document.getElementById("welcome-section");
       const payment = document.getElementById("payment-section");
+      const music = document.getElementById("bg-music");
+
+      // Play musik setelah klik
+      music.play().catch(err => {
+        console.log("Autoplay dicegah:", err);
+      });
 
       welcome.classList.remove("show");
       setTimeout(() => {
